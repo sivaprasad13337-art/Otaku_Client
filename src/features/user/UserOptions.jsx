@@ -22,6 +22,31 @@ function UserOptions() {
     ));
   };
 
+  const handleLogout = async () => {
+    try {
+      const url = "http://localhost:5500/api/logout";
+      const options = {
+        method: "DELETE",
+        credentials: "include",
+      };
+      const response = await fetch(url, options);
+
+      if (response.status === 204) {
+        console.log("Logged out successfully");
+        localStorage.setItem("accessToken", "");
+      } else if (response.status === 404) {
+        console.error("Token not found");
+        localStorage.setItem("accessToken", "");
+      } else if (response.status === 400) {
+        console.error("No token provided");
+      } else {
+        console.error("Unexpected error occurred");
+      }
+    } catch (err) {
+      console.error("Error during logout:", err);
+    }
+  };
+
   return (
     <div
       className={
@@ -82,7 +107,10 @@ function UserOptions() {
             className="m-0 p-0 py-2 bg-zinc-900 border-y-neutral-500 sticky bottom-0"
             style={{ borderTop: "0.5px solid rgb(73, 73, 73)" }}
           >
-            <li className="flex pl-5 py-4 hover:bg-zinc-700 cursor-pointer">
+            <li
+              className="flex pl-5 py-4 hover:bg-zinc-700 cursor-pointer"
+              onClick={handleLogout}
+            >
               <GrLogout size={24} />
               <span className="ml-4 text-base">Log Out</span>
             </li>

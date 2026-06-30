@@ -59,14 +59,7 @@ function Browse({ AnimeData }) {
               <h2 className="text-center font-semibold">{category}</h2>
             )}
           </div>
-          <div
-            className="text-base p-2 text-neutral-500 font-semibold cursor-pointer hover:text-white hover:bg-zinc-700 relative"
-            onClick={() => setFilterComp(!filterComp)}
-          >
-            <TbAdjustmentsHorizontal size={25} className="inline" />
-            FIlter
-            {filterComp && <Filter Page={category} />}
-          </div>
+          <Filter Page={category} />
         </div>
       )}
 

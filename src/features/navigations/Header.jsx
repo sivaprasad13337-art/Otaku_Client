@@ -129,7 +129,13 @@ export default function Header({ aniData, user, islogged }) {
                 {navItemsRight.map((item) => (
                   <Link
                     key={item.id}
-                    to={item.path}
+                    to={
+                      (item.id === 5) & islogged
+                        ? item.path
+                        : item.id === 4
+                        ? item.path
+                        : "/login"
+                    }
                     // aria-current={item.current ? "page" : undefined}
                     //item.current ? "bg-gray-900 text-white" :
                     className={classNames(
@@ -230,6 +236,7 @@ export default function Header({ aniData, user, islogged }) {
       </Disclosure>
 
       <Routes>
+        <Route path="/" element={<Home AnimeData={aniData} />}></Route>
         <Route path="/home" element={<Home AnimeData={aniData} />}></Route>
 
         <Route path="/browse" element={<Browse AnimeData={aniData} />}>

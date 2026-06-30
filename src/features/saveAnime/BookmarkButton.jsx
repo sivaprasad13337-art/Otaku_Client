@@ -10,16 +10,28 @@ import {
   isAnimeExists,
   removeAnime,
   selectSavedAnimes,
+  isLoggedIn,
 } from "./savedSlice";
+import { useNavigate } from "react-router-dom";
 
 function BookmarkButton({ page, size, Anime }) {
   //   const [value, setValue] = useState(false);
   const dispatch = useDispatch();
   // const animes = useSelector(selectSavedAnimes);
   const isAnimeIN = useSelector((state) => isAnimeExists(state, Anime.id));
+  const islogged = useSelector(isLoggedIn);
+  const navigate = useNavigate();
+
+  console.log("====================================");
+  console.log(islogged);
+  console.log("====================================");
 
   const handleSaveAnime = () => {
-    isAnimeIN ? dispatch(removeAnime(Anime)) : dispatch(addAnime(Anime));
+    if (islogged) {
+      isAnimeIN ? dispatch(removeAnime(Anime)) : dispatch(addAnime(Anime));
+    } else {
+      navigate("/login");
+    }
   };
 
   return (

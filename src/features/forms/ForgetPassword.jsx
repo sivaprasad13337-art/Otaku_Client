@@ -6,13 +6,13 @@ import { setEmail as giveEmail } from "./formSlice";
 function ForgetPassword() {
   const dispatch = useDispatch();
   const [email, setEmail] = useState("");
-  const [submitDisabled, setSubmitDisabled] = useState(true); // Initially disabled
+  const [submitDisabled, setSubmitDisabled] = useState(true);
   const navigate = useNavigate();
 
   const validateEmail = (email) => {
-    setEmail(email);
     const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    setSubmitDisabled(!regex.test(email)); // Enable if email is valid
+    setEmail(email);
+    setSubmitDisabled(!regex.test(email));
   };
 
   const submit = async () => {

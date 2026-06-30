@@ -5,16 +5,20 @@ import { BrowserRouter as Router } from "react-router-dom";
 import {
   fetchSavedAnimes,
   setUserIdSaved,
+  setIsLoggedIn,
+  isLoggedIn,
 } from "./features/saveAnime/savedSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 function App() {
   const [data, setData] = useState([]);
-  const [token, setToken] = useState(
-    JSON.parse(localStorage.getItem("accessToken")) || ""
-  );
+  const [token, setToken] = useState(() => {
+    const savedToken = localStorage.getItem("accessToken");
+    return savedToken ? JSON.parse(savedToken) : "";
+  });
   const [user, setUser] = useState("");
-  const [isloggedin, setIsloggedin] = useState(false);
+  // const [isloggedin, setIsloggedin] = useState(false);
+  const isloggedin = useSelector(isLoggedIn);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -60,7 +64,8 @@ function App() {
           setUser(res);
           dispatch(setUserIdSaved(res._id));
           dispatch(fetchSavedAnimes());
-          setIsloggedin(true);
+          dispatch(setIsLoggedIn(true));
+          // setIsloggedin(true);
           console.log("userId", res._id);
         } catch (error) {
           console.error("Error fetching account details: ", error.message);

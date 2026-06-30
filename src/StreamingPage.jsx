@@ -7,7 +7,7 @@ import { CiBookmark } from "react-icons/ci";
 import { FaPlus } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
-function StreamingPage({ AnimeData }) {
+function StreamingPage() {
   const location = useLocation();
   const { Anime } = location.state || {};
   const SimilairAnime = [];
@@ -28,7 +28,9 @@ function StreamingPage({ AnimeData }) {
   // });
 
   // console.log("Similair Anime : ", SimilairAnime);
-
+  console.log("====================================");
+  console.log(Anime);
+  console.log("====================================");
   return (
     <>
       {Anime !== undefined ? (
@@ -103,9 +105,9 @@ function StreamingPage({ AnimeData }) {
                   <div className="st--detail">
                     <h3>Audio</h3>{" "}
                     <p>
-                      {Anime.lang.map((item) => {
-                        return item + ", ";
-                      })}
+                      {Anime.lang.map((item, index) =>
+                        index === Anime.lang.length - 1 ? item : item + ", "
+                      )}
                     </p>
                   </div>
                   <div className="st--detail">
@@ -137,7 +139,7 @@ function StreamingPage({ AnimeData }) {
             ""
           ) : (
             <div className="st--epi--list">
-              <h4>
+              <h4 className="text-center">
                 Opps! Currently we don't have any episode we're Working on that
               </h4>
             </div>
